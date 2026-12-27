@@ -2,7 +2,7 @@
 #  BATALA GENEVA — configuration du site
 # =====================================================================
 
-baseURL = "https://bgva.uberri.net/"
+baseURL = "https://beta.batalageneva.com/"
 languageCode = "fr-ch"
 defaultContentLanguage = "fr"
 title = "Batala Geneva · Samba reggae à Genève"
