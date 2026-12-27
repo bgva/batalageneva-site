@@ -1,0 +1,10 @@
+# Fins de ligne normalisées (LF) pour tous les fichiers texte
+* text=auto eol=lf
+
+# Fichiers binaires : ne jamais toucher
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.webp binary
+*.woff binary
+*.woff2 binary

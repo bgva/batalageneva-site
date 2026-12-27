@@ -1,0 +1,7 @@
+User-agent: *
+{{- if site.Params.demo }}
+Disallow: /
+{{- else }}
+Allow: /
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- end }}

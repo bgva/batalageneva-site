@@ -1,0 +1,33 @@
+# Types de prestations affichés sur l'accueil (icônes : carnival, party, stage, run, ring, drum)
+types:
+  - titre: "Carnavals & défilés"
+    icon: carnival
+    texte: "En tête, en fin ou au cœur du cortège, nous accompagnons défilés et carnavals."
+  - titre: "Fêtes de quartier & de village"
+    icon: party
+    texte: "Une déambulation entre les stands ou un set sur la place pour animer la fête."
+  - titre: "Festivals & scènes"
+    icon: stage
+    texte: "En statique sur scène ou en déambulation dans le public, de 20 minutes à plusieurs sets."
+  - titre: "Courses & événements sportifs"
+    icon: run
+    texte: "Au bord du parcours ou à l'arrivée, pour encourager les coureurs et animer le public."
+  - titre: "Entreprises, mariages & privé"
+    icon: ring
+    texte: "Une ouverture de soirée, une surprise pour les invités ou une animation sur mesure."
+  - titre: "Manifestations & causes"
+    icon: drum
+    texte: "Marches citoyennes et événements solidaires qui nous tiennent à cœur."
+
+formats:
+  - nom: "Statique"
+    texte: "Sur scène, une place, une pelouse"
+  - nom: "Déambulation"
+    texte: "Au milieu du public"
+  - nom: "Défilé"
+    texte: "Sur un parcours, en cortège"
+
+# Encadré "bon à savoir" (repris de la fiche prestation)
+bon_a_savoir:
+  - "Le devis est établi selon le temps de jeu, le nombre de sets et le déplacement."
+  - "Nos instruments voyagent avec nous ! Un parking et un local pour les déposer facilitent beaucoup les choses."

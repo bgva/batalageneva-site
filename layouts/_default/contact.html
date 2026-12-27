@@ -1,0 +1,57 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">Contact</p>
+    <h1>Écrivez-nous</h1>
+    <p class="lead">{{ .Params.intro }}</p>
+  </div>
+</section>
+
+<section class="section section-form">
+  <div class="wrap form-layout">
+    <form class="form" action="https://api.web3forms.com/submit" method="POST" data-form="contact" novalidate>
+      <input type="hidden" name="access_key" value="{{ site.Params.web3formsKey }}">
+      <input type="hidden" name="subject" value="Message via le site">
+      <input type="hidden" name="from_name" value="Site Batala Geneva">
+      <input type="hidden" name="redirect" value="{{ "/merci/" | absURL }}">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <fieldset>
+        <div class="grid-2">
+          <label>Nom <span class="req">*</span><input name="Nom" required autocomplete="name"></label>
+          <label>Email <span class="req">*</span><input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <label>Sujet
+          <select name="Sujet" data-subject-select>
+            <option>Question générale</option>
+            <option value="Rejoindre le groupe">Rejoindre le groupe / séance d'essai</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Message <span class="req">*</span><textarea name="Message" rows="7" required></textarea></label>
+      </fieldset>
+      <div class="form-status" role="status" aria-live="polite" data-status></div>
+      <button class="btn btn-red btn-lg" type="submit">Envoyer {{ partial "icon.html" "arrow" }}</button>
+    </form>
+
+    <aside class="form-aside">
+      <div class="aside-box">
+        <h3>{{ partial "icon.html" "mail" }} Email</h3>
+        <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      </div>
+      <div class="aside-box">
+        <h3>{{ partial "icon.html" "drum" }} Une prestation ?</h3>
+        <p>Le formulaire dédié reprend toutes les questions utiles pour vous faire un devis.</p>
+        <a class="btn btn-red btn-sm" href="{{ "/devis/" | relURL }}">Demander un devis</a>
+      </div>
+      <div class="aside-box aside-dark">
+        <h3>Sur les réseaux</h3>
+        <ul class="footer-social">
+          {{- range site.Params.social }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" .icon }}<span>{{ .nom }}</span></a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{{ end }}

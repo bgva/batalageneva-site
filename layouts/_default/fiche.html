@@ -1,0 +1,132 @@
+{{ define "main" }}
+{{- /* Fiche prestation complète : envoyée par lien aux organisateurs une fois la dispo confirmée.
+       Aucun champ obligatoire. Pré-remplissage possible via l'adresse :
+       /fiche-prestation/?evenement=Carnaval%20de%20X&date=6%20mars%202027&lieu=Genas&nom=...&email=... */ -}}
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">Préparation de la prestation</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Params.intro }}</p>
+    <p class="req-note">Aucun champ obligatoire · remplissez ce que vous savez déjà</p>
+  </div>
+</section>
+
+<section class="section section-form">
+  <div class="wrap form-layout">
+  <form class="form" action="https://api.web3forms.com/submit" method="POST" data-form="fiche" novalidate>
+    <input type="hidden" name="access_key" value="{{ site.Params.web3formsKey }}">
+    <input type="hidden" name="subject" value="Fiche prestation via le site">
+    <input type="hidden" name="from_name" value="Site Batala Geneva">
+    <input type="hidden" name="redirect" value="{{ "/merci/" | absURL }}">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <fieldset>
+      <legend><span>1</span> Vous</legend>
+      <div class="grid-2">
+        <label>Nom et prénom<input name="Nom" autocomplete="name" data-prefill="nom"></label>
+        <label>Organisation / association<input name="Organisation" autocomplete="organization" data-prefill="organisation"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" data-prefill="email"></label>
+        <label>Téléphone<input type="tel" name="Téléphone" autocomplete="tel"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>2</span> L'événement</legend>
+      <div class="grid-2">
+        <label>Nom de l'événement<input name="Événement" data-prefill="evenement"></label>
+        <label>Date(s)<input name="Date" data-prefill="date"></label>
+      </div>
+      <label>Lieu (ville, adresse)<input name="Lieu" data-prefill="lieu"></label>
+      <label>Adresse exacte du point de rendez-vous<small>Si différente du lieu</small><input name="Point de RDV"></label>
+      <label>Thème ou dress code particulier ?<small>Noël, Halloween, couleurs… nous adaptons volontiers nos costumes</small><input name="Thème / costume"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>3</span> La prestation</legend>
+      <p class="field-label">Format</p>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="Format" value="Statique"><span><b>Statique</b><small>scène, place, pelouse…</small></span></label>
+        <label class="choice"><input type="checkbox" name="Format" value="Déambulation"><span><b>Déambulation</b><small>au milieu du public</small></span></label>
+        <label class="choice"><input type="checkbox" name="Format" value="Défilé"><span><b>Défilé</b><small>sur un parcours</small></span></label>
+      </div>
+      <label>Lieu exact de jeu<small>Intérieur / extérieur, scène, pelouse, rue, place…</small><input name="Lieu de jeu"></label>
+      <label data-show-if="Défilé">Défilé : parcours et distance à parcourir<input name="Défilé : parcours / distance"></label>
+      <div class="grid-2">
+        <label>Présence sur place : de<input type="time" name="Arrivée sur place"></label>
+        <label>à<input type="time" name="Fin sur place"></label>
+      </div>
+      <label>Horaires des sets<small>Une ligne par passage, ex. « Set 1 : 14h00–14h30 »</small>
+        <textarea name="Horaires des sets" rows="4" placeholder="Set 1 : &#10;Set 2 : "></textarea></label>
+      <label>Personne de contact présente le jour J<small>Nom, téléphone, email</small><input name="Contact sur place"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>4</span> Logistique</legend>
+      <p class="field-hint">Nos instruments voyagent avec nous : ces informations nous aident à bien nous organiser.</p>
+
+      <p class="field-label">Parking pour les véhicules du groupe</p>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="Parking" value="Gratuit à proximité"><span>Gratuit à proximité</span></label>
+        <label class="choice"><input type="checkbox" name="Parking" value="Payant à proximité"><span>Payant à proximité</span></label>
+        <label class="choice"><input type="checkbox" name="Parking" value="Places réservées"><span>Places réservées</span></label>
+        <label class="choice"><input type="checkbox" name="Parking" value="Badge / pass"><span>Badge / pass</span></label>
+      </div>
+      <label>Précisions parking<small>Lieu, nombre de places, distance jusqu'au point de RDV</small><input name="Parking : précisions"></label>
+
+      <p class="field-label">Nourriture / boissons pour les musicien(ne)s</p>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="Repas" value="Repas chaud"><span>Repas chaud</span></label>
+        <label class="choice"><input type="checkbox" name="Repas" value="Buffet froid"><span>Buffet froid</span></label>
+        <label class="choice"><input type="checkbox" name="Repas" value="Pique-nique"><span>Pique-nique</span></label>
+        <label class="choice"><input type="checkbox" name="Repas" value="Collation sucrée"><span>Collation sucrée</span></label>
+        <label class="choice"><input type="checkbox" name="Repas" value="Boissons"><span>Boissons</span></label>
+        <label class="choice"><input type="checkbox" name="Repas" value="Rien de prévu"><span>Rien de prévu</span></label>
+      </div>
+      <div class="grid-2">
+        <label>Version végétarienne possible ?<select name="Végétarien"><option value="">—</option><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select></label>
+        <label>Version vegan possible ?<select name="Vegan"><option value="">—</option><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select></label>
+      </div>
+      <label>Précisions repas<input name="Repas : précisions"></label>
+
+      <p class="field-label">Lieu pour déposer instruments, housses et affaires</p>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="Dépôt instruments" value="Local fermé"><span>Local fermé</span></label>
+        <label class="choice"><input type="radio" name="Dépôt instruments" value="Lieu abrité (tente, chapiteau)"><span>Lieu abrité</span></label>
+        <label class="choice"><input type="radio" name="Dépôt instruments" value="Aucun / à voir"><span>Aucun / à voir</span></label>
+      </div>
+      <label>Précisions dépôt<input name="Dépôt : précisions"></label>
+
+      <p class="field-label">Logement (prestations sur plusieurs jours)</p>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="Logement" value="Oui"><span>Oui</span></label>
+        <label class="choice"><input type="radio" name="Logement" value="Non"><span>Non</span></label>
+        <label class="choice"><input type="radio" name="Logement" value="Non concerné (1 jour)"><span>Non concerné</span></label>
+      </div>
+      <label data-show-if-logement>Détails du logement<small>Nombre et composition des chambres, sanitaires, petit-déjeuner (heure, composition)</small><textarea name="Logement : détails" rows="3"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>5</span> Pour finir</legend>
+      <label>Réponse souhaitée avant le<input type="date" name="Réponse souhaitée avant le"></label>
+      <label>Adresse de facturation<textarea name="Adresse de facturation" rows="3"></textarea></label>
+      <label>Vos questions, infos complémentaires<textarea name="Message" rows="5"></textarea></label>
+    </fieldset>
+
+    <div class="form-status" role="status" aria-live="polite" data-status></div>
+    <button class="btn btn-red btn-lg" type="submit">Envoyer la fiche {{ partial "icon.html" "arrow" }}</button>
+    <p class="form-legal">Vos informations servent uniquement à préparer la prestation et sont envoyées par email à {{ site.Params.email }}.</p>
+  </form>
+
+  <aside class="form-aside">
+    <div class="aside-box">
+      <h3>Bon à savoir</h3>
+      <ul>{{ range site.Data.prestations.bon_a_savoir }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+    <div class="aside-box aside-dark">
+      <h3>Une question ?</h3>
+      <p>Écrivez-nous à<br><a href="mailto:{{ site.Params.email }}?subject=Fiche%20prestation">{{ site.Params.email }}</a></p>
+    </div>
+  </aside>
+  </div>
+</section>
+{{ end }}

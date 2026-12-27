@@ -1,0 +1,28 @@
+{{- $logo := (resources.Get "images/logo.png").Resize "200x" -}}
+<div class="zigzag" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="{{ $logo.RelPermalink }}" width="88" height="88" alt="Logo Batala Geneva">
+      <p><b>Batala Geneva</b><br>Samba reggae · Onex, Genève<br>Membre de <a href="https://www.batalamundo.com/" target="_blank" rel="noopener">Batala Mundo</a></p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      <p><a class="link-arrow" href="{{ "/devis/" | relURL }}">Demander un devis {{ partial "icon.html" "arrow" }}</a></p>
+      <p><a class="link-arrow" href="{{ "/contact/" | relURL }}">Nous écrire {{ partial "icon.html" "arrow" }}</a></p>
+    </div>
+    <div>
+      <h3>Suivez-nous</h3>
+      <ul class="footer-social">
+        {{- range site.Params.social }}
+        <li><a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .nom }}">{{ partial "icon.html" .icon }}<span>{{ .nom }}</span></a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© {{ now.Year }} Association Batala Geneva</span>
+    <span>Site réalisé avec <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span>
+  </div>
+</footer>

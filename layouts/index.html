@@ -1,0 +1,118 @@
+{{ define "main" }}
+{{- $hero := partial "hero-image.html" . -}}
+{{- $logo := resources.Get "images/logo.png" -}}
+{{- $p := site.Data.prestations -}}
+
+<section class="hero{{ if $hero }} has-photo{{ end }}">
+  {{- with $hero }}
+  {{- $s := .Fill "900x1100 Center webp" }}{{ $l := .Fill "1920x1080 Center webp" }}
+  <picture class="hero-bg">
+    <source media="(min-width: 760px)" srcset="{{ $l.RelPermalink }}">
+    <img src="{{ $s.RelPermalink }}" alt="" fetchpriority="high">
+  </picture>
+  {{- end }}
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Percussions afro-brésiliennes · Genève</p>
+      <h1>{{ .Params.hero_titre | safeHTML }}</h1>
+      <p class="lead">{{ .Params.hero_texte }}</p>
+      <div class="actions">
+        <a class="btn btn-red" href="{{ "/devis/" | relURL }}">Demander un devis {{ partial "icon.html" "arrow" }}</a>
+        <a class="btn btn-ghost" href="#suivre">Nous suivre</a>
+      </div>
+    </div>
+    {{- if not $hero }}
+    <div class="hero-logo"><img src="{{ ($logo.Resize "512x").RelPermalink }}" width="420" height="420" alt="Logo Batala Geneva"></div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="stats" aria-label="En chiffres">
+  <div class="wrap stats-grid">
+    {{- range site.Params.chiffres }}
+    <div class="stat"><span class="stat-v">{{ .valeur }}</span><span class="stat-l">{{ .label }}</span></div>
+    {{- end }}
+  </div>
+</section>
+
+<section id="groupe" class="section">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">01 · Qui sommes-nous</p>
+      <h2>{{ .Params.groupe_titre }}</h2>
+    </div>
+    <div class="prose">{{ .Content | replaceRE `<a href="(https?://[^"]+)"` `<a href="$1" target="_blank" rel="noopener"` | safeHTML }}</div>
+  </div>
+</section>
+
+<section id="prestations" class="section section-dark">
+  <div class="wrap">
+    <p class="kicker">02 · Prestations</p>
+    <div class="section-head">
+      <h2>{{ .Params.prestations_titre }}</h2>
+      <p>Carnaval, fête, course, festival ou soirée privée : nous adaptons la formule et les costumes à votre événement.</p>
+    </div>
+    <div class="cards">
+      {{- range $p.types }}
+      <article class="card">
+        <div class="card-icon">{{ partial "icon.html" .icon }}</div>
+        <h3>{{ .titre }}</h3>
+        <p>{{ .texte }}</p>
+      </article>
+      {{- end }}
+    </div>
+
+    <div class="formats">
+      <h3>Trois formats, combinables</h3>
+      <ul>
+        {{- range $p.formats }}<li><b>{{ .nom }}</b><span>{{ .texte }}</span></li>{{ end }}
+      </ul>
+    </div>
+
+    <div class="refs">
+      <h3>Ils nous ont fait confiance</h3>
+      <ul>{{ range site.Params.references }}<li>{{ . }}</li>{{ end }}<li style="border:0;padding-inline:.3rem" aria-label="et bien d'autres">…</li></ul>
+    </div>
+
+    <div class="cta-band">
+      <div>
+        <h3>Un événement en vue ?</h3>
+        <p>Décrivez-le en quelques minutes : nous vous répondrons avec un devis adapté.</p>
+      </div>
+      <a class="btn btn-red" href="{{ "/devis/" | relURL }}">Demander un devis {{ partial "icon.html" "arrow" }}</a>
+    </div>
+  </div>
+</section>
+
+{{ partial "gallery.html" . }}
+
+<section id="rejoindre" class="section">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">04 · Rejoindre le groupe</p>
+      <h2>{{ .Params.rejoindre_titre }}</h2>
+    </div>
+    <div>
+      <div class="prose">
+        <p>Nous accueillons de nouveaux membres chaque année, surtout à la <b>rentrée de septembre</b>. Aucune expérience musicale n'est nécessaire : il suffit de motivation, de régularité et du goût du collectif. Un instrument est prêté pour les séances d'essai.</p>
+      </div>
+      <ul class="infos">
+        <li>{{ partial "icon.html" "clock" }}<span><b>{{ site.Params.repetes.jour }}</b>{{ with site.Params.repetes.horaire }}<br>{{ . }}{{ end }}</span></li>
+        <li>{{ partial "icon.html" "pin" }}<span><b>{{ site.Params.repetes.lieu }}</b>{{ with site.Params.repetes.adresse }}<br>{{ . }}{{ end }}{{ with site.Params.repetes.carte }}<br><a href="{{ . }}" target="_blank" rel="noopener">Voir sur la carte</a>{{ end }}</span></li>
+      </ul>
+      <a class="btn btn-dark" href="{{ "/contact/" | relURL }}?sujet=rejoindre">Demander une séance d'essai {{ partial "icon.html" "arrow" }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="suivre" class="section section-red">
+  <div class="wrap">
+    <p class="kicker">05 · Où nous trouver</p>
+    <div class="section-head">
+      <h2>Suivez-nous</h2>
+      <p>Prochaines prestations, photos et vidéos : retrouvez-nous sur les réseaux sociaux.</p>
+    </div>
+    {{ partial "social.html" . }}
+  </div>
+</section>
+{{ end }}

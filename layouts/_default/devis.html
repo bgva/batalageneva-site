@@ -1,0 +1,65 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">Prestation</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Params.intro }}</p>
+    <p class="req-note"><span class="req">*</span> champs obligatoires · 1 minute environ</p>
+  </div>
+</section>
+
+<section class="section section-form">
+  <div class="wrap form-layout">
+  <form class="form" action="https://api.web3forms.com/submit" method="POST" data-form="devis" novalidate>
+    <input type="hidden" name="access_key" value="{{ site.Params.web3formsKey }}">
+    <input type="hidden" name="subject" value="Demande de devis via le site">
+    <input type="hidden" name="from_name" value="Site Batala Geneva">
+    <input type="hidden" name="redirect" value="{{ "/merci/" | absURL }}">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <fieldset>
+      <legend><span>1</span> Vous</legend>
+      <div class="grid-2">
+        <label>Nom et prénom<input name="Nom" autocomplete="name"></label>
+        <label>Organisation / association<input name="Organisation" autocomplete="organization"></label>
+        <label>Email <span class="req">*</span><input type="email" name="email" required autocomplete="email"></label>
+        <label>Téléphone<input type="tel" name="Téléphone" autocomplete="tel"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>2</span> L'événement</legend>
+      <div class="grid-2">
+        <label>Type d'événement <span class="req">*</span>
+          <select name="Thème" required>
+            <option value="">Choisir…</option>
+            <option>Carnaval</option><option>Fête de quartier / village</option><option>Festival</option>
+            <option>Événement sportif / course</option><option>Fête d'entreprise</option><option>Mariage / fête privée</option>
+            <option>Manifestation / marche</option><option>Autre</option>
+          </select>
+        </label>
+        <label>Nom de l'événement <span class="req">*</span><input name="Événement" required placeholder="ex. Carnaval de …"></label>
+        <label>Date(s) <span class="req">*</span><input name="Date" required placeholder="ex. samedi 14 mars 2027"></label>
+        <label>Lieu (ville, adresse) <span class="req">*</span><input name="Lieu" required></label>
+      </div>
+      <label>Votre message<small>Facultatif : format souhaité, durée, questions…</small><textarea name="Message" rows="4"></textarea></label>
+    </fieldset>
+
+    <div class="form-status" role="status" aria-live="polite" data-status></div>
+    <button class="btn btn-red btn-lg" type="submit">Envoyer la demande {{ partial "icon.html" "arrow" }}</button>
+    <p class="form-legal">Vos informations servent uniquement à traiter votre demande et sont envoyées par email à {{ site.Params.email }}. Si nous sommes disponibles, nous vous enverrons une fiche plus détaillée pour préparer la prestation.</p>
+  </form>
+
+  <aside class="form-aside">
+    <div class="aside-box">
+      <h3>Bon à savoir</h3>
+      <ul>{{ range site.Data.prestations.bon_a_savoir }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+    <div class="aside-box aside-dark">
+      <h3>Plutôt par email ?</h3>
+      <p>Écrivez-nous directement à<br><a href="mailto:{{ site.Params.email }}?subject=Demande%20de%20prestation">{{ site.Params.email }}</a></p>
+    </div>
+  </aside>
+  </div>
+</section>
+{{ end }}

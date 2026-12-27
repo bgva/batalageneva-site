@@ -1,0 +1,6 @@
+{{- /* Renvoie la photo d'en-tête : assets/images/hero.(jpg|jpeg|png|webp), sinon la 1re photo de la galerie, sinon rien */ -}}
+{{- $img := resources.GetMatch "images/hero.*" -}}
+{{- if not $img -}}
+  {{- $img = index (resources.Match "images/galerie/*.{jpg,jpeg,JPG,JPEG,png,PNG,webp}") 0 -}}
+{{- end -}}
+{{- return $img -}}

@@ -1,0 +1,10 @@
+<ul class="social">
+  {{- range site.Params.social }}
+  <li>
+    <a href="{{ .url }}" target="_blank" rel="noopener">
+      {{ partial "icon.html" .icon }}
+      <span><b>{{ .nom }}</b><small>{{ .handle }}</small></span>
+    </a>
+  </li>
+  {{- end }}
+</ul>

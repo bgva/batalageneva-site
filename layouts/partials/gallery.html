@@ -1,0 +1,31 @@
+{{- /* Galerie : toutes les photos déposées dans assets/images/galerie/ (triées par nom de fichier).
+       Certaines photos sont affichées en grand ; leur nombre est calculé pour que la grille
+       (4 colonnes) soit toujours complète, sans case vide. */ -}}
+{{- $imgs := resources.Match "images/galerie/*.{jpg,jpeg,JPG,JPEG,png,PNG,webp}" -}}
+{{- $n := len $imgs -}}
+{{- $demo := and (not $imgs) (eq hugo.Environment "development") -}}
+{{- /* nombre de grandes photos : le plus grand w <= n/5+1 tel que (n + 3w) soit multiple de 4 */ -}}
+{{- $w := 0 -}}
+{{- range $k := seq (add (div $n 5) 1) 0 -}}
+  {{- if and (eq $w 0) (le $k $n) (eq (mod (add $n (mul 3 $k)) 4) 0) }}{{ $w = $k }}{{ end -}}
+{{- end -}}
+{{- $wide := slice -}}
+{{- if gt $w 0 }}{{ range $k := seq 0 (sub $w 1) }}{{ $wide = $wide | append (div (mul $k $n) $w) }}{{ end }}{{ end -}}
+{{- if or $imgs $demo }}
+<section id="galerie" class="section section-gallery">
+  <div class="wrap">
+    <p class="kicker">03 · Galerie</p>
+    <h2>En images</h2>
+    <div class="gallery">
+      {{- range $i, $img := $imgs }}
+      {{- $t := $img.Fill "800x800 Center webp" }}{{ $b := $img.Fit "1800x1800 webp" }}
+      <a class="g-item{{ if in $wide $i }} g-wide{{ end }}" href="{{ $b.RelPermalink }}" data-lightbox>
+        <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="Batala Geneva en prestation" loading="lazy">
+      </a>
+      {{- end }}
+      {{- if $demo }}{{ range seq 6 }}<div class="g-item g-placeholder{{ if eq . 1 }} g-wide{{ end }}"><span>Photo {{ . }}</span></div>{{ end }}{{ end }}
+    </div>
+  </div>
+  <dialog class="lightbox" data-lightbox-dialog><button aria-label="Fermer">×</button><img alt=""></dialog>
+</section>
+{{- end }}

@@ -1,0 +1,109 @@
+# =====================================================================
+#  BATALA GENEVA — configuration du site
+# =====================================================================
+
+baseURL = "https://bgva.uberri.net/"
+languageCode = "fr-ch"
+defaultContentLanguage = "fr"
+title = "Batala Geneva · Samba reggae à Genève"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  # --- MODE DÉMO ------------------------------------------------------
+  # true  = site de démonstration : invisible pour Google & co (noindex + robots.txt)
+  #         et bandeau "Version de démonstration" en haut de chaque page.
+  # false = site officiel.
+  demo = true
+
+  description = "Batala Geneva, groupe de percussions samba reggae basé à Onex (Genève). Carnavals, défilés, fêtes, festivals et événements : demandez un devis."
+  email = "batalageneva@gmail.com"
+
+  # --- Formulaires (devis + contact) -------------------------------
+  web3formsKey = "7dd2ddbc-2ea3-479c-89b7-b20a581aabfa"
+
+  # --- Ils nous ont fait jouer (références, modifiables librement) ----
+  references = [
+    "Course de l'Escalade",
+    "Carnaval d'Onex",
+    "Carnaval de Fully",
+    "Carnaval de Bonneville",
+    "20 km de Genève",
+    "Les Automnales · Palexpo",
+    "Fête de la Musique",
+    "Noël au Quai",
+    "Bonhomme Hiver · Plainpalais",
+    "Batuk'en Fête",
+  ]
+
+  # --- Répétitions ---------------------------------------------------
+  [params.repetes]
+    jour = "Le jeudi soir"
+    lieu = "Onex (GE)"
+    # Facultatif : adresse précise et horaire. Laisser "" pour ne pas afficher.
+    adresse = ""
+    horaire = ""
+    # Lien Google Maps facultatif
+    carte = ""
+
+  # --- Chiffres affichés sur l'accueil (évitez ce qui périme chaque année)
+  [[params.chiffres]]
+    valeur = "2015"
+    label = "année de création"
+  [[params.chiffres]]
+    valeur = "~20"
+    label = "percussionnistes par prestation"
+  [[params.chiffres]]
+    valeur = "20+"
+    label = "prestations par an"
+  [[params.chiffres]]
+    valeur = "100%"
+    label = "bénévoles et passionné(e)s"
+
+
+  # --- Réseaux sociaux (ordre d'affichage) --------------------------
+  [[params.social]]
+    nom = "Instagram"
+    handle = "@batala_geneva"
+    url = "https://www.instagram.com/batala_geneva"
+    icon = "instagram"
+  [[params.social]]
+    nom = "Facebook"
+    handle = "batalageneve"
+    url = "https://www.facebook.com/batalageneve"
+    icon = "facebook"
+  [[params.social]]
+    nom = "YouTube"
+    handle = "Batala Geneva"
+    url = "https://www.youtube.com/channel/UCpnO7LK-j2Ln4HJkrjDKsew"
+    icon = "youtube"
+  [[params.social]]
+    nom = "Batala Mundo"
+    handle = "batalamundo.com"
+    url = "https://www.batalamundo.com/"
+    icon = "globe"
+
+[menus]
+  [[menus.main]]
+    name = "Le groupe"
+    url = "/#groupe"
+    weight = 10
+  [[menus.main]]
+    name = "Prestations"
+    url = "/#prestations"
+    weight = 20
+  [[menus.main]]
+    name = "Nous rejoindre"
+    url = "/#rejoindre"
+    weight = 30
+  [[menus.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 40
+
+[imaging]
+  quality = 80
+  resampleFilter = "lanczos"
+
+[markup.goldmark.renderer]
+  unsafe = true

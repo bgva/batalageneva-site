@@ -1,0 +1,20 @@
+{{- $logo := (resources.Get "images/logo.png").Resize "160x" -}}
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="Batala Geneva, accueil">
+      <img src="{{ $logo.RelPermalink }}" width="44" height="44" alt="">
+      <span class="brand-name">Batala <b>Geneva</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+      <span class="sr">Menu</span><span class="burger" aria-hidden="true"></span>
+    </button>
+    <nav id="nav" class="nav" data-nav>
+      <ul>
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+      <a class="btn btn-red btn-sm" href="{{ "/devis/" | relURL }}">Demander un devis</a>
+    </nav>
+  </div>
+</header>

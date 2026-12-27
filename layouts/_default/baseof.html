@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · Batala Geneva{{ end }}</title>
+  {{ $desc := .Params.description | default site.Params.description }}
+  <meta name="description" content="{{ $desc }}">
+  <meta name="theme-color" content="#0b0b0b">
+  {{- if or .Params.noindex site.Params.demo }}
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  {{- end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <link rel="preload" href="{{ "fonts/anton.woff" | relURL }}" as="font" type="font/woff" crossorigin>
+
+  {{- $logo := resources.Get "images/logo.png" }}
+  {{- $og := $logo.Resize "512x" }}
+  {{- with partial "hero-image.html" . }}{{ $og = .Fill "1200x630 Center" }}{{ end }}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · Batala Geneva{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  <meta property="og:locale" content="fr_CH">
+
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Batala Geneva",
+    "genre": "Samba reggae",
+    "foundingDate": "2015-09",
+    "email": "{{ site.Params.email }}",
+    "url": "{{ site.BaseURL }}",
+    "logo": "{{ ($logo.Resize "256x").Permalink }}",
+    "location": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Onex", "addressRegion": "GE", "addressCountry": "CH" } },
+    "sameAs": [{{ range $i, $s := site.Params.social }}{{ if $i }}, {{ end }}"{{ $s.url }}"{{ end }}]
+  }
+  </script>
+</head>
+<body class="{{ if .IsHome }}is-home{{ else }}is-page{{ end }}">
+  <a class="skip" href="#main">Aller au contenu</a>
+  {{- if site.Params.demo }}
+  <div class="demo-banner">Version de démo - non officiel</div>
+  {{- end }}
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{- $js := resources.Get "js/main.js" | js.Build (dict "minify" true) | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Déposez ici les photos de la galerie (.jpg, .png ou .webp).
+
+- Elles s'affichent automatiquement, triées par nom de fichier : nommez-les 01-escalade.jpg, 02-carnaval.jpg… pour choisir l'ordre.
+- Une photo sur cinq est affichée en grand (la 1re, la 6e…) : mettez vos plus belles en 01 et 06.
+- Pas besoin de les redimensionner : le site crée des versions légères tout seul. Évitez quand même les fichiers de plus de 10 Mo.
+- La photo d'en-tête de l'accueil : déposez un fichier nommé hero.jpg dans le dossier assets/images/ (au-dessus de celui-ci).
+  Sans hero.jpg, c'est la première photo de la galerie qui est utilisée.
+- Vérifiez que les personnes reconnaissables sont d'accord d'apparaître sur le site.

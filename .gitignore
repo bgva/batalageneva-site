@@ -1,0 +1,41 @@
+# --- Hugo : fichiers générés (reconstruits à chaque publication) ---
+/public/
+/resources/_gen/
+/assets/jsconfig.json
+.hugo_build.lock
+hugo_stats.json
+
+# --- macOS ---
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# --- Windows / Linux ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+
+# --- Éditeurs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# --- Outils Node (si un jour utilisés) ---
+node_modules/
+
+# --- Secrets et fichiers locaux ---
+.env
+.env.*
+*.local
+*.log
+
+# --- Notes et brouillons personnels (ne pas publier) ---
+NOTES*.md
+_prive/
+_to_delete/
